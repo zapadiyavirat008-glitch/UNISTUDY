@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNISTUDY — College Study Guides &amp; Materials</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --box-bg: #e6f8f6;
+      --box-hover: #d6f3f0;
+      --hero-bg: #0b3d46;
+      --footer-bg: #111822;
+      --btn-primary: #1d4ed8;
+    }
+
+    html.dark-mode {
+      --bg-page: #0b0f17;
+      --bg-surface: #111827;
+      --bg-subtle: #161f30;
+      --bg-card: #151d2e;
+      --border-color: #273449;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --box-bg: #172536;
+      --box-hover: #1f3248;
+      --hero-bg: #07262d;
+      --footer-bg: #06090f;
+      --btn-primary: #2563eb;
+    }
+
+    html.akatsuki-mode {
+      --hero-bg: #050508;
+      --box-bg: #19131c;
+      --box-hover: #261a24;
+      --border-color: #36222b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    .font-serif-title {
+      font-family: 'Merriweather', Georgia, Cambria, serif;
+    }
+
+    .theme-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .theme-text { color: var(--text-main); }
+    .theme-muted { color: var(--text-muted); }
+
+    .hero-full-bleed {
+      background-color: var(--hero-bg);
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      transition: background-color 0.55s ease;
+    }
+
+    .subject-guide-box {
+      background-color: var(--box-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+    html.dark-mode .subject-guide-box {
+      border-color: var(--border-color);
+    }
+    .subject-guide-box:hover {
+      transform: translateY(-2px);
+      background-color: var(--box-hover);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .litchart-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      padding-left: 22px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.35s ease;
+    }
+    .litchart-card:hover {
+      transform: translateY(-2px);
+      border-color: #64748b;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.10);
+    }
+    .litchart-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 14px;
+      height: 100%;
+      background: linear-gradient(180deg, #0b3b60 0%, #0b3b60 38%, #38bdf8 38%, #38bdf8 100%);
+    }
+    .litchart-card.accent-coral::before {
+      background: linear-gradient(180deg, #0d6e6e 0%, #0d6e6e 38%, #f48c84 38%, #f48c84 100%);
+    }
+    .litchart-card.accent-emerald::before {
+      background: linear-gradient(180deg, #0d6e6e 0%, #0d6e6e 38%, #2dd4bf 38%, #2dd4bf 100%);
+    }
+    .litchart-card.accent-purple::before {
+      background: linear-gradient(180deg, #4c1d95 0%, #4c1d95 38%, #a78bfa 38%, #a78bfa 100%);
+    }
+    html.akatsuki-mode .litchart-card.accent-coral::before {
+      background: linear-gradient(180deg, #7f1d1d 0%, #7f1d1d 38%, #ef4444 38%, #ef4444 100%);
+    }
+
+    .reading-prose p {
+      font-size: 1.05rem;
+      line-height: 1.82;
+      color: var(--text-main);
+      margin-bottom: 1.1rem;
+    }
+    .reading-prose h3 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 1.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .qa-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #0284c7;
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+    }
+    html.akatsuki-mode .qa-card {
+      border-left-color: #dc2626;
+    }
+
+    /* PAIN EYE WATER RIPPLE WAVE TRANSITION */
+    #ripple-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+    #ripple-overlay.active {
+      display: block;
+    }
+    .ripple-ring {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    @keyframes waterRippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.92; }
+      55% { opacity: 0.55; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    @keyframes waterWashSweep {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.38; }
+      70% { opacity: 0.25; }
+      100% { transform: translate(-50%, -50%) scale(1.05); opacity: 0; }
+    }
+
+    #toast-banner {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      z-index: 9990;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+    #toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .edit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .edit-pill:hover { background: #1d4ed8; transform: scale(1.03); }
+
+    .delete-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .delete-pill:hover { background: #b91c1c; }
+
+    .help-page-surface {
+      position: relative;
+      background-color: #ffffff;
+      min-height: calc(100vh - 56px - 148px);
+      overflow: hidden;
+      transition: background-color 0.45s ease;
+    }
+    html.dark-mode .help-page-surface {
+      background-color: #030307;
+    }
+    .help-stars-layer {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.92), transparent),
+        radial-gradient(1px 1px at 26% 12%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(2px 2px at 42% 22%, rgba(255,240,240,0.95), transparent),
+        radial-gradient(1px 1px at 68% 14%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.8px 1.8px at 84% 20%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1.2px 1.2px at 18% 44%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1.6px 1.6px at 88% 42%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 9% 68%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.8px 1.8px at 24% 78%, rgba(255,255,255,0.88), transparent),
+        radial-gradient(1.2px 1.2px at 56% 84%, rgba(255,255,255,0.78), transparent),
+        radial-gradient(1.6px 1.6px at 78% 74%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 92% 66%, rgba(255,255,255,0.72), transparent),
+        radial-gradient(1.4px 1.4px at 35% 8%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.2px 1.2px at 62% 32%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.5px 1.5px at 76% 88%, rgba(255,255,255,0.82), transparent),
+        radial-gradient(1px 1px at 48% 92%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 6% 30%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1.2px 1.2px at 94% 28%, rgba(255,255,255,0.8), transparent);
+      animation: starTwinkle 4.5s ease-in-out infinite alternate;
+    }
+    html.dark-mode .help-stars-layer {
+      display: block;
+    }
+    @keyframes starTwinkle {
+      0% { opacity: 0.62; }
+      100% { opacity: 1; }
+    }
+    .red-moon-glow {
+      filter: drop-shadow(0 0 22px rgba(220, 38, 38, 0.42)) drop-shadow(0 0 46px rgba(239, 68, 68, 0.22));
+      transition: filter 0.45s ease, transform 0.3s ease;
+    }
+    html.dark-mode .red-moon-glow {
+      filter: drop-shadow(0 0 34px rgba(239, 68, 68, 0.82)) drop-shadow(0 0 78px rgba(185, 28, 28, 0.55));
+    }
+
+    .theme-input {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .theme-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- WATER RIPPLE WAVE OVERLAY -->
+  <div id="ripple-overlay"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold shadow-xl border border-slate-700">
+    Saved!
+  </div>
+
+  <!-- TOP HEADER (Mobile + LitCharts Desktop Mode) -->
+  <header class="sticky top-0 z-40 theme-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div class="relative flex items-center shrink-0">
+          <img
+            id="header-eye-logo"
+            src="eye_logo.png"
+            alt="UNISTUDY Eye Logo"
+            title="Double-tap for secret dark mode"
+            class="h-7 sm:h-8 w-auto object-contain cursor-pointer select-none transition-transform hover:scale-105 shrink-0"
+          />
+          <button
+            type="button"
+            id="creator-edit-logo-btn"
+            onclick="openLogoEditor()"
+            class="hidden ml-1 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold hover:bg-blue-700 shrink-0"
+          >✎</button>
+        </div>
+
+        <button type="button" onclick="goHome()" class="text-left focus:outline-none shrink-0">
+          <span class="font-serif-title font-black text-lg sm:text-2xl tracking-wide theme-text">UNISTUDY</span>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-1 ml-6 pl-6 border-l" style="border-color: var(--border-color);" id="desktop-nav-links"></nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span id="header-role-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-600 text-white"></span>
+        <button
+          type="button"
+          id="open-menu-btn"
+          onclick="toggleMobileMenu(true)"
+          class="p-2 rounded-lg theme-text hover:bg-slate-200/40 focus:outline-none"
+          aria-label="Open Navigation Menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-LINE HAMBURGER MENU DRAWER (ONLY Subjects -> Semesters + Normal Dark Mode Toggle in Corner) -->
+  <div id="menu-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs" onclick="toggleMobileMenu(false)"></div>
+  <aside id="menu-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md z-50 hidden border-l overflow-y-auto shadow-2xl" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+    <div class="min-h-full flex flex-col">
+      <div class="px-5 h-16 border-b flex items-center justify-between" style="border-color: var(--border-color);">
+        <button type="button" onclick="toggleMobileMenu(false); goHome();" class="flex items-center gap-2.5 focus:outline-none">
+          <img id="menu-eye-logo" src="eye_logo.png" alt="UNISTUDY Logo" class="h-7 w-auto object-contain" />
+          <span class="font-serif-title font-black text-xl tracking-wide theme-text">UNISTUDY</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="menu-dark-toggle-btn"
+            onclick="toggleNormalDarkMode()"
+            class="px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1.5 transition-colors focus:outline-none"
+            style="border-color: var(--border-color); background-color: var(--bg-subtle); color: var(--text-main);"
+            title="Toggle Dark Mode"
+          >
+            <span id="menu-dark-icon">🌙</span>
+            <span id="menu-dark-label">Dark</span>
+          </button>
+
+          <button type="button" onclick="toggleMobileMenu(false)" class="p-2 rounded-lg theme-muted hover:bg-slate-200/30 focus:outline-none" aria-label="Close Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 py-6 flex-1" id="menu-accordion-container"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN DYNAMIC VIEW CONTAINER -->
+  <main id="main-view-container" class="flex-1 w-full"></main>
+
+  <!-- CREATOR / EDITOR FLOATING CONTROL BAR -->
+  <div id="admin-control-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 text-white border-t border-slate-700 backdrop-blur-md shadow-2xl">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span id="admin-role-pill" class="px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-600 text-white">Creator Mode</span>
+        <span class="text-xs text-slate-300 hidden sm:inline">Direct editing active — click Save to store changes.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="saveSiteData(true)" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs">
+          💾 Save Changes
+        </button>
+        <button type="button" id="github-publish-btn" onclick="openGithubSyncModal()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-xs">
+          🚀 Publish Live
+        </button>
+        <button type="button" onclick="exportSiteJson()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold">
+          Export Data
+        </button>
+        <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT LITCHARTS-STYLE FOOTER -->
+  <footer class="text-white py-8 px-4 text-center" style="background-color: var(--footer-bg);">
+    <div class="max-w-md mx-auto space-y-3">
+      <div class="flex items-center justify-center gap-6 text-sm font-semibold tracking-wide">
+        <button type="button" onclick="goHome()" class="hover:text-sky-300 transition-colors">Home</button>
+        <button type="button" onclick="openInfoModal('about')" class="hover:text-sky-300 transition-colors">About</button>
+        <button type="button" onclick="openInfoModal('contact')" class="hover:text-sky-300 transition-colors">Contact</button>
+        <button type="button" onclick="openHelpPage()" class="hover:text-sky-300 transition-colors">Help</button>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">
+        <p class="font-medium text-white">UNISTUDY, College Materials Hub</p>
+        <p class="text-slate-400">Copyright &copy; 2026 All Rights Reserved</p>
+      </div>
+      <div class="flex items-center justify-center gap-5 text-xs sm:text-sm font-semibold text-slate-200 pt-1">
+        <button type="button" onclick="openInfoModal('terms')" class="hover:text-sky-300 transition-colors">Terms</button>
+        <button type="button" onclick="openInfoModal('privacy')" class="hover:text-sky-300 transition-colors">Privacy</button>
+        <button type="button" onclick="openInfoModal('cite')" class="hover:text-sky-300 transition-colors">Privacy Request</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIVERSAL MODAL -->
+  <div id="app-modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="closeAppModal()">
+    <div class="theme-card rounded-2xl max-w-lg w-full p-6 shadow-2xl my-auto max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b pb-3 mb-4" style="border-color: var(--border-color);">
+        <h3 id="app-modal-title" class="font-serif-title font-bold text-lg theme-text">Edit</h3>
+        <button type="button" onclick="closeAppModal()" class="p-1.5 rounded-lg theme-muted hover:bg-slate-200/30">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="app-modal-body" class="text-sm theme-text leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const BANNERS = {
+      tealClouds: "banner_teal_clouds.jpg",
+      redClouds: "banner_red_clouds.jpg",
+      greenClouds: "banner_green_clouds.jpg",
+      amberMicroscope: "banner_amber_microscope.jpg",
+      purpleFlasks: "banner_purple_flasks.jpg",
+      maroonCaps: "banner_maroon_caps.jpg",
+      greenBooks: "banner_green_books.jpg",
+      blueStudy: "banner_blue_study.jpg",
+      blueClouds: "banner_blue_clouds.jpg",
+      saxi: "banner123"
+    };
+
+    const SUBJECT_ICONS = {
+      english: `<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM9 7h6M9 11h4"/></svg>`,
+      history: `<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M12 3L3 8h18L12 3zM6 8v10M10 8v10M14 8v10M18 8v10"/></svg>`,
+      sociology: `<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      gujarati: `<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8L2 22M17.5 15H9"/></svg>`
+    };
+
+    const STORAGE_KEY = "unistudy_site_data_v3";
+    const GH_CONFIG_KEY = "unistudy_gh_sync_cfg";
+
+    function createDefaultSiteData() {
+      function defaultSems(subjectName, semBanner) {
+        const list = [];
+        const subTags = ["MAJOR - 1 & 2", "MAJOR - 3 & 4", "MAJOR - 5 TO 7", "MAJOR - 8 TO 10", "MAJOR - 11 TO 13", "MAJOR - 14 TO 16"];
+        for (let i = 1; i <= 6; i++) {
+          list.push({
+            id: "sem" + i,
+            name: "Sem " + i,
+            topTag: subTags[i - 1],
+            topTitle: subjectName + " — Sem " + i,
+            banner: semBanner,
+            iconBadgeBg: null,
+            customLogo: "",
+            majors: []
+          });
+        }
+        return list;
+      }
+
+      const engSems = defaultSems("English", BANNERS.blueClouds);
+      engSems[5].majors.push({
+        id: "major-14-that-long-silence",
+        code: "MAJOR - 14",
+        title: "That Long Silence",
+        banner: BANNERS.tealClouds,
+        readingBanner: BANNERS.blueClouds,
+        iconBadgeBg: "#7dd3fc",
+        customLogo: "",
+        units: [
+          {
+            id: "unit-1",
+            name: "Unit - 1",
+            items: [
+              {
+                id: "u1-syllabus",
+                category: "Syllabus",
+                mode: "drive_links",
+                title: "Unit 1 Syllabus & Study Notes",
+                topBanner: BANNERS.blueClouds,
+                unitBadge: "Unit 1",
+                majorBadge: "MAJOR - 14",
+                links: [
+                  {
+                    id: "lnk-1",
+                    name: "That Long Silence — Complete Unit 1 Notes (PDF)",
+                    url: "https://drive.google.com/"
+                  },
+                  {
+                    id: "lnk-2",
+                    name: "Chapter-by-Chapter Summary & Critical Insights",
+                    url: "https://drive.google.com/"
+                  }
+                ],
+                rawText: ""
+              },
+              {
+                id: "u1-questions",
+                category: "Question Bank",
+                mode: "text",
+                title: "Unit 1 Question Bank — Long & Short Exam Questions",
+                topBanner: BANNERS.blueClouds,
+                unitBadge: "Unit 1",
+                majorBadge: "MAJOR - 14",
+                links: [],
+                rawText: `Long Answer Questions (10 Marks)
+
+Q1. Discuss the significance of the title That Long Silence with reference to Jaya's journey from self-repression to self-realisation.
+- Explain how Jaya is taught from childhood by her grandmother (Ajji) to remain accommodating and quiet.
+- Analyze the metaphor of "a husband is like a sheltering tree" and how marriage to Mohan enforces emotional silence.
+- Show how the move to the Dadar flat forces Jaya to confront her years of silence and vow to speak honestly.
+
+Q2. Examine Shashi Deshpande's portrayal of middle-class marriage and female suffering through the characters of Jaya, Kusum, and Ajji.
+- Compare Jaya's silent intellectual suppression with Kusum's breakdown and Jeeja's domestic endurance.
+- Show how middle-class respectability and fear of scandal act as tools of control.
+
+Short Notes (5 Marks)
+
+Q3. Role of Mr. Kamat as an alternative male figure in That Long Silence.
+Kamat is the only person with whom Jaya is not afraid of her own thoughts. Unlike Mohan, Kamat treats Jaya as an intellectual equal and critiques her writing honestly.
+
+Q4. Significance of the Dadar Flat in the narrative structure.
+The cramped Dadar flat strips away middle-class social pretensions and serves as an introspective space where Jaya's past and present collide.`
+              },
+              {
+                id: "u1-mcqs",
+                category: "MCQ",
+                mode: "text",
+                title: "Unit 1 MCQs — That Long Silence Objective Quiz",
+                topBanner: BANNERS.blueClouds,
+                unitBadge: "Unit 1",
+                majorBadge: "MAJOR - 14",
+                links: [],
+                rawText: `Solved University Exam MCQs
+
+1. In which year did Shashi Deshpande's novel That Long Silence win the Sahitya Akademi Award?
+(A) 1985
+(B) 1989
+(C) 1990
+(D) 1992
+Answer: (C) 1990
+
+2. Where do Jaya and Mohan shift after Mohan faces an inquiry into financial irregularities at his office?
+(A) Churchgate Villa
+(B) Dadar Flat
+(C) Saptagiri House
+(D) Pune Bungalow
+Answer: (B) Dadar Flat
+
+3. Who encourages Jaya's writing and tells her not to hide her genuine anger?
+(A) Mohan
+(B) Ravi
+(C) Mr. Kamat
+(D) Rahul
+Answer: (C) Mr. Kamat
+
+4. Which image is repeatedly used in the novel to describe the traditional ideal of a husband?
+(A) A sheltering tree
+(B) A calm ocean
+(C) A mountain fortress
+(D) A guiding star
+Answer: (A) A sheltering tree
+
+5. What are the names of Jaya and Mohan's two children?
+(A) Ravi and Kusum
+(B) Rahul and Rati
+(C) Rohan and Rekha
+(D) Kabir and Meera
+Answer: (B) Rahul and Rati`
+              }
+            ]
+          }
+        ]
+      });
+
+      return {
+        home: {
+          eyeLogo: "eye_logo.png",
+          heroImage: "hero_study_art.jpg",
+          akatsukiHeroImage: "hero_akatsuki_dark.jpg",
+          heroHeight: 460,
+          redMoonImage: "red_moon_help.png",
+          helpTitle: "UNISTUDY",
+          heroTitle: "Everything you need for\neverything you study.",
+          heroSubtitle: "Explore semester-wise study guides, unit notes, question banks, and MCQs.",
+          featuresHeading: "College Studies,\nExplained Better",
+          features: [
+            {
+              image: "feat_1.png",
+              title: "A more helpful approach",
+              description: "Our guides use color-coded themes, syllabus breakdowns, and web interactivity to make university courses simple to master."
+            },
+            {
+              image: "feat_2.png",
+              title: "Every semester & paper mapped",
+              description: "From Semester 1 foundation courses to Semester 6 major papers, every unit is mapped directly to university curriculum and paper codes."
+            },
+            {
+              image: "feat_3.png",
+              title: "For every college student",
+              description: "Includes 2-mark short answers, 5-mark conceptual notes, 10-mark essays, and instant-scoring MCQ tests for quick self-study."
+            }
+          ]
+        },
+        subjects: [
+          {
+            id: "english",
+            name: "English",
+            badge: "B.A. ENGLISH",
+            banner: BANNERS.blueStudy,
+            iconBadgeBg: "#7dd3fc",
+            customLogo: "",
+            semesters: engSems
+          },
+          {
+            id: "history",
+            name: "History",
+            badge: "B.A. HISTORY",
+            banner: BANNERS.maroonCaps,
+            iconBadgeBg: "#fda4af",
+            customLogo: "",
+            semesters: defaultSems("History", BANNERS.redClouds)
+          },
+          {
+            id: "sociology",
+            name: "Sociology",
+            badge: "B.A. SOCIOLOGY",
+            banner: BANNERS.tealClouds,
+            iconBadgeBg: "#5eead4",
+            customLogo: "",
+            semesters: defaultSems("Sociology", BANNERS.amberMicroscope)
+          },
+          {
+            id: "gujarati",
+            name: "Gujarati",
+            badge: "B.A. GUJARATI",
+            banner: BANNERS.greenBooks,
+            iconBadgeBg: "#86efac",
+            customLogo: "",
+            semesters: defaultSems("Gujarati", BANNERS.greenClouds)
+          }
+        ]
+      };
+    }
+
+    let SITE_DATA = createDefaultSiteData();
+
+    const appState = {
+      view: "home",
+      subjectId: "english",
+      semId: "sem6",
+      majorId: "major-14-that-long-silence",
+      itemId: "u1-syllabus",
+      filterCategory: "All",
+      menuOpenSubject: "english",
+      role: null,
+      darkMode: false,
+      akatsukiMode: false
+    };
+
+    function isCreator() { return appState.role === "creator"; }
+    function isEditor() { return appState.role === "editor"; }
+    function canEditContent() { return appState.role === "creator" || appState.role === "editor"; }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.home && Array.isArray(parsed.subjects)) {
+            if (!parsed.home.heroHeight) parsed.home.heroHeight = 460;
+            if (!parsed.home.helpTitle) parsed.home.helpTitle = "UNISTUDY";
+            if (parsed.home.redMoonImage === "red_moon_help.jpg") parsed.home.redMoonImage = "red_moon_help.png";
+            SITE_DATA = parsed;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveSiteData(showMsg = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_DATA));
+        if (showMsg) showToast("Changes saved directly on your site!");
+      } catch (e) {
+        if (showMsg) showToast("Storage full (try smaller images or use Publish Live).");
+      }
+    }
+
+    async function tryFetchLiveJson() {
+      try {
+        const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+        if (hasLocal) return;
+        const resp = await fetch("site-data.json?t=" + Date.now());
+        if (resp.ok) {
+          const parsed = await resp.json();
+          if (parsed && parsed.home && Array.isArray(parsed.subjects)) {
+            SITE_DATA = parsed;
+            syncHeaderAndNav();
+            renderCurrentView();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function bindDoubleTap(el, onDoubleTap, onSingleTap = null) {
+      if (!el) return;
+      let lastTap = 0;
+      let singleTimer = null;
+      el.addEventListener("click", (e) => {
+        const now = Date.now();
+        if (now - lastTap < 360) {
+          clearTimeout(singleTimer);
+          lastTap = 0;
+          e.preventDefault();
+          e.stopPropagation();
+          onDoubleTap(e);
+        } else {
+          lastTap = now;
+          if (onSingleTap) {
+            singleTimer = setTimeout(() => onSingleTap(e), 370);
+          }
+        }
+      });
+    }
+
+    function triggerRippleWave(originX, originY, enteringAkatsuki) {
+      const overlay = document.getElementById("ripple-overlay");
+      if (!overlay) return;
+      overlay.innerHTML = "";
+      overlay.classList.add("active");
+
+      const maxDim = Math.hypot(
+        Math.max(originX, window.innerWidth - originX),
+        Math.max(originY, window.innerHeight - originY)
+      ) * 2.15;
+
+      const wash = document.createElement("div");
+      wash.className = "ripple-ring";
+      wash.style.left = originX + "px";
+      wash.style.top = originY + "px";
+      wash.style.width = maxDim + "px";
+      wash.style.height = maxDim + "px";
+      wash.style.background = enteringAkatsuki
+        ? "radial-gradient(circle, rgba(139,92,246,0.35) 0%, rgba(185,28,28,0.28) 45%, rgba(5,5,8,0.65) 100%)"
+        : "radial-gradient(circle, rgba(186,230,253,0.45) 0%, rgba(255,255,255,0.55) 70%, rgba(255,255,255,0) 100%)";
+      wash.style.animation = "waterWashSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+      overlay.appendChild(wash);
+
+      [0, 95, 195, 300].forEach((delay, idx) => {
+        const ring = document.createElement("div");
+        ring.className = "ripple-ring";
+        ring.style.left = originX + "px";
+        ring.style.top = originY + "px";
+        ring.style.width = maxDim + "px";
+        ring.style.height = maxDim + "px";
+        ring.style.border = enteringAkatsuki
+          ? `${idx === 0 ? 5 : 3}px solid ${idx % 2 === 0 ? "rgba(196, 181, 253, 0.85)" : "rgba(239, 68, 68, 0.78)"}`
+          : `${idx === 0 ? 5 : 3}px solid rgba(56, 189, 248, 0.75)`;
+        ring.style.boxShadow = enteringAkatsuki
+          ? "0 0 24px rgba(167, 139, 250, 0.55), inset 0 0 18px rgba(239, 68, 68, 0.35)"
+          : "0 0 20px rgba(56, 189, 248, 0.45)";
+        ring.style.animation = `waterRippleExpand 0.92s cubic-bezier(0.18, 0.89, 0.32, 1) ${delay}ms forwards`;
+        overlay.appendChild(ring);
+      });
+
+      setTimeout(() => {
+        overlay.classList.remove("active");
+        overlay.innerHTML = "";
+      }, 1250);
+    }
+
+    function applyThemeClasses() {
+      const root = document.documentElement;
+      root.classList.toggle("dark-mode", appState.darkMode);
+      root.classList.toggle("akatsuki-mode", appState.darkMode && appState.akatsukiMode);
+      const icon = document.getElementById("menu-dark-icon");
+      const label = document.getElementById("menu-dark-label");
+      if (icon && label) {
+        icon.textContent = appState.darkMode ? "☀️" : "🌙";
+        label.textContent = appState.darkMode ? "Light" : "Dark";
+      }
+      try {
+        localStorage.setItem("unistudy_theme", JSON.stringify({
+          darkMode: appState.darkMode,
+          akatsukiMode: appState.akatsukiMode
+        }));
+      } catch (e) {}
+    }
+
+    function toggleAkatsukiDarkMode() {
+      const logoEl = document.getElementById("header-eye-logo");
+      const rect = logoEl ? logoEl.getBoundingClientRect() : { left: 40, top: 28, width: 32, height: 28 };
+      const ox = rect.left + rect.width / 2;
+      const oy = rect.top + rect.height / 2;
+
+      const entering = !(appState.darkMode && appState.akatsukiMode);
+      triggerRippleWave(ox, oy, entering);
+
+      setTimeout(() => {
+        appState.darkMode = entering;
+        appState.akatsukiMode = entering;
+        applyThemeClasses();
+        if (appState.view === "home") renderHome();
+      }, 240);
+    }
+
+    function toggleNormalDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      appState.akatsukiMode = false;
+      applyThemeClasses();
+      if (appState.view === "home") renderHome();
+    }
+
+    function syncHeaderAndNav() {
+      const hLogo = document.getElementById("header-eye-logo");
+      const mLogo = document.getElementById("menu-eye-logo");
+      if (hLogo) hLogo.src = SITE_DATA.home.eyeLogo || "eye_logo.png";
+      if (mLogo) mLogo.src = SITE_DATA.home.eyeLogo || "eye_logo.png";
+
+      const editLogoBtn = document.getElementById("creator-edit-logo-btn");
+      if (editLogoBtn) editLogoBtn.classList.toggle("hidden", !isCreator());
+
+      const roleBadge = document.getElementById("header-role-badge");
+      const adminBar = document.getElementById("admin-control-bar");
+      const adminPill = document.getElementById("admin-role-pill");
+
+      if (appState.role) {
+        const label = isCreator() ? "Creator Mode" : "Editor Mode";
+        if (roleBadge) {
+          roleBadge.textContent = label;
+          roleBadge.className = `px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-white ${isCreator() ? "bg-blue-600" : "bg-amber-600"}`;
+          roleBadge.classList.remove("hidden");
+        }
+        if (adminBar) adminBar.classList.remove("hidden");
+        if (adminPill) {
+          adminPill.textContent = label;
+          adminPill.className = `px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white ${isCreator() ? "bg-blue-600" : "bg-amber-600"}`;
+        }
+        document.body.style.paddingBottom = "56px";
+      } else {
+        if (roleBadge) roleBadge.classList.add("hidden");
+        if (adminBar) adminBar.classList.add("hidden");
+        document.body.style.paddingBottom = "0px";
+      }
+
+      const nav = document.getElementById("desktop-nav-links");
+      if (nav) {
+        nav.innerHTML = SITE_DATA.subjects.map(sub => `
+          <button
+            type="button"
+            onclick="openSubject('${sub.id}')"
+            class="px-3 py-1.5 rounded-lg text-sm font-semibold theme-text hover:bg-slate-200/30 transition-colors"
+          >${escapeHtml(sub.name)}</button>
+        `).join("");
+      }
+    }
+
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById("menu-drawer");
+      const backdrop = document.getElementById("menu-drawer-backdrop");
+      if (open) {
+        renderMenuAccordion();
+        drawer.classList.remove("hidden");
+        backdrop.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function toggleMenuSubject(subId) {
+      appState.menuOpenSubject = (appState.menuOpenSubject === subId) ? null : subId;
+      renderMenuAccordion();
+    }
+
+    function renderMenuAccordion() {
+      const container = document.getElementById("menu-accordion-container");
+      if (!container) return;
+
+      let html = `<div class="space-y-2">`;
+      SITE_DATA.subjects.forEach((sub) => {
+        const isOpen = appState.menuOpenSubject === sub.id;
+        html += `
+          <div class="border-b pb-2" style="border-color: var(--border-color);">
+            <button
+              type="button"
+              onclick="toggleMenuSubject('${sub.id}')"
+              class="w-full py-3 px-2 flex items-center justify-between text-left rounded-lg hover:bg-slate-200/20 focus:outline-none"
+            >
+              <span class="flex items-center gap-3 theme-text">
+                <span class="w-6 h-6 flex items-center justify-center">${renderSubjectLogoMini(sub)}</span>
+                <span class="font-bold text-lg">${escapeHtml(sub.name)}</span>
+              </span>
+              <svg class="w-5 h-5 theme-muted transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+        `;
+
+        if (isOpen) {
+          html += `<div class="pl-9 pr-2 py-1 space-y-1">`;
+          sub.semesters.forEach((sem) => {
+            html += `
+              <div class="flex items-center justify-between gap-2 rounded-lg hover:bg-slate-200/20 px-2">
+                <button
+                  type="button"
+                  onclick="toggleMobileMenu(false); openSemester('${sub.id}', '${sem.id}');"
+                  class="flex-1 py-2 text-left text-base font-medium theme-text hover:text-blue-500 focus:outline-none"
+                >
+                  ${escapeHtml(sem.name)}
+                </button>
+                ${isCreator() ? `
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="openRenameSemesterModal('${sub.id}', '${sem.id}')" class="px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-bold">Rename</button>
+                    <button type="button" onclick="deleteSemester('${sub.id}', '${sem.id}')" class="px-2 py-0.5 rounded bg-red-600 text-white text-[11px] font-bold">✕</button>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          });
+
+          if (isCreator()) {
+            html += `
+              <div class="pt-2">
+                <button
+                  type="button"
+                  onclick="openAddSemesterModal('${sub.id}')"
+                  class="w-full py-2 px-3 rounded-lg border border-dashed border-blue-500 text-blue-500 hover:bg-blue-500/10 text-xs font-bold"
+                >+ Add Semester to ${escapeHtml(sub.name)}</button>
+              </div>
+            `;
+          }
+          html += `</div>`;
+        }
+        html += `</div>`;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function findSubject(subId) { return SITE_DATA.subjects.find(s => s.id === subId); }
+    function findSemester(subId, semId) {
+      const sub = findSubject(subId);
+      if (!sub) return null;
+      const sem = sub.semesters.find(sm => sm.id === semId);
+      return sem ? { sub, sem } : null;
+    }
+    function findMajor(subId, semId, majorId) {
+      const res = findSemester(subId, semId);
+      if (!res) return null;
+      const major = res.sem.majors.find(m => m.id === majorId);
+      return major ? { ...res, major } : null;
+    }
+    function findUnitItem(subId, semId, majorId, itemId) {
+      const res = findMajor(subId, semId, majorId);
+      if (!res) return null;
+      for (const unit of res.major.units) {
+        const item = unit.items.find(it => it.id === itemId);
+        if (item) return { ...res, unit, item };
+      }
+      return null;
+    }
+
+    function renderSubjectLogo(sub, sizeClass = "w-9 h-9") {
+      if (sub.customLogo) {
+        return `<img src="${sub.customLogo}" alt="${escapeHtml(sub.name)}" class="${sizeClass} object-contain rounded" />`;
+      }
+      return SUBJECT_ICONS[sub.id] || SUBJECT_ICONS.english;
+    }
+    function renderSubjectLogoMini(sub) {
+      if (sub.customLogo) {
+        return `<img src="${sub.customLogo}" alt="${escapeHtml(sub.name)}" class="w-6 h-6 object-contain rounded" />`;
+      }
+      return (SUBJECT_ICONS[sub.id] || SUBJECT_ICONS.english).replace("w-8 h-8", "w-5 h-5");
+    }
+
+    function getAllRecentMajors() {
+      const list = [];
+      SITE_DATA.subjects.forEach(sub => {
+        sub.semesters.forEach(sem => {
+          sem.majors.forEach(major => list.push({ sub, sem, major }));
+        });
+      });
+      return list;
+    }
+
+    function renderCurrentView() {
+      if (appState.view === "home") renderHome();
+      else if (appState.view === "subject") openSubject(appState.subjectId);
+      else if (appState.view === "semester") openSemester(appState.subjectId, appState.semId);
+      else if (appState.view === "major") openMajor(appState.subjectId, appState.semId, appState.majorId, appState.filterCategory);
+      else if (appState.view === "item") openItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      else if (appState.view === "help") openHelpPage();
+      else if (appState.view === "login") openLoginPage();
+    }
+
+    function goHome() {
+      appState.view = "home";
+      renderHome();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHome() {
+      const main = document.getElementById("main-view-container");
+      const h = SITE_DATA.home;
+      const useAkatsuki = appState.darkMode && appState.akatsukiMode;
+      const heroSrc = useAkatsuki ? (h.akatsukiHeroImage || "hero_akatsuki_dark.jpg") : (h.heroImage || "hero_study_art.jpg");
+      const heroLines = escapeHtml(h.heroTitle).replace(/\n/g, "<br />");
+      const featHeading = escapeHtml(h.featuresHeading).replace(/\n/g, "<br />");
+
+      const recentMajors = getAllRecentMajors();
+      const recentCardsHtml = recentMajors.map((entry, idx) => {
+        const accent = idx % 3 === 0 ? "accent-coral" : (idx % 3 === 1 ? "accent-emerald" : "accent-purple");
+        return `
+          <button
+            type="button"
+            onclick="openMajor('${entry.sub.id}', '${entry.sem.id}', '${entry.major.id}')"
+            class="litchart-card ${accent} text-left p-5 flex flex-col justify-between focus:outline-none"
+          >
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wider bg-sky-100 text-sky-900">${escapeHtml(entry.sub.name)} &bull; ${escapeHtml(entry.sem.name)}</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">${escapeHtml(entry.major.code)}</span>
+              </div>
+              <h3 class="font-serif-title font-bold text-lg theme-text mb-1">${escapeHtml(entry.major.title)}</h3>
+              <p class="text-xs theme-muted">${entry.major.units.length} Unit(s) available</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      main.innerHTML = `
+        <section class="hero-full-bleed relative">
+          <div class="relative w-full max-w-xl md:max-w-5xl mx-auto">
+            ${isCreator() ? `
+              <div class="absolute top-3 right-3 z-20 flex gap-2">
+                <button type="button" onclick="openHeroEditor()" class="edit-pill">✎ Edit Hero Image &amp; Text</button>
+              </div>
+            ` : ""}
+
+            <img
+              src="${heroSrc}"
+              alt="UNISTUDY Study Hero"
+              style="height: ${Number(h.heroHeight) || 460}px;"
+              class="w-full object-cover object-bottom block select-none mx-auto"
+            />
+            <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/55 via-black/25 to-transparent pointer-events-none"></div>
+
+            <div class="absolute top-0 left-0 right-0 px-5 pt-7 sm:pt-10 md:pt-12 text-center text-white z-10 pointer-events-none">
+              <h1 class="font-serif-title font-bold text-2xl sm:text-3xl md:text-4xl leading-snug tracking-tight mb-2.5 drop-shadow">
+                ${heroLines}
+              </h1>
+              <p class="text-teal-50/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-md md:max-w-xl mx-auto drop-shadow-xs">
+                ${escapeHtml(h.heroSubtitle)}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-xl md:max-w-5xl mx-auto px-4 sm:px-6 pt-9 pb-8">
+          <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-center theme-text mb-6">
+            Browse Our Guides
+          </h2>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
+            ${SITE_DATA.subjects.map(sub => `
+              <button
+                type="button"
+                onclick="openSubject('${sub.id}')"
+                class="subject-guide-box py-7 md:py-9 px-4 flex flex-col items-center justify-center text-center focus:outline-none"
+              >
+                <div class="mb-3 theme-text">${renderSubjectLogo(sub)}</div>
+                <span class="font-bold text-base sm:text-lg theme-text">${escapeHtml(sub.name)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+
+        ${recentMajors.length > 0 ? `
+          <section class="hidden md:block max-w-5xl mx-auto px-6 pt-4 pb-10">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="font-serif-title font-bold text-xl theme-text">Recently added</h2>
+              <span class="text-xs font-semibold theme-muted uppercase tracking-wider">Quick Access</span>
+            </div>
+            <div class="grid grid-cols-2 gap-5">
+              ${recentCardsHtml}
+            </div>
+          </section>
+        ` : ""}
+
+        <section class="max-w-lg md:max-w-5xl mx-auto px-6 pt-8 pb-16">
+          <div class="flex items-center justify-center gap-3 mb-12">
+            <h2 class="font-serif-title font-bold text-2xl sm:text-3xl text-center theme-text leading-snug">
+              ${featHeading}
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+            ${h.features.map((feat, idx) => `
+              <div class="relative text-center md:text-left flex flex-col items-center md:items-start">
+                ${isCreator() ? `
+                  <button type="button" onclick="openFeatureEditor(${idx})" class="edit-pill mb-2">✎ Edit Feature ${idx + 1}</button>
+                ` : ""}
+                <div class="mb-5 flex justify-center w-full">
+                  <img src="${feat.image}" alt="${escapeHtml(feat.title)}" class="w-full max-w-[260px] h-40 object-contain rounded-lg" />
+                </div>
+                <h3 class="font-bold text-lg sm:text-xl theme-text mb-2.5">${escapeHtml(feat.title)}</h3>
+                <p class="theme-muted text-sm sm:text-base leading-relaxed">${escapeHtml(feat.description)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function openSubject(subjectId) {
+      const sub = findSubject(subjectId);
+      if (!sub) return;
+      appState.view = "subject";
+      appState.subjectId = subjectId;
+
+      const main = document.getElementById("main-view-container");
+      main.innerHTML = `
+        <section class="relative w-full h-52 sm:h-60 md:h-64 overflow-hidden bg-slate-900">
+          <img src="${sub.banner}" alt="${escapeHtml(sub.name)}" class="w-full h-full object-cover opacity-90 block" />
+          <div class="absolute inset-0 bg-slate-950/40"></div>
+
+          <div class="absolute top-3.5 left-4 z-10">
+            <button type="button" onclick="goHome()" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-semibold flex items-center gap-1.5 backdrop-blur-xs">
+              <span>&larr;</span><span>Home</span>
+            </button>
+          </div>
+
+          ${isCreator() ? `
+            <div class="absolute top-3.5 right-4 z-10">
+              <button type="button" onclick="openSubjectBannerEditor('${sub.id}')" class="edit-pill">✎ Edit Top Banner</button>
+            </div>
+          ` : ""}
+
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+            <div class="w-16 h-16 p-3.5 rounded-full flex items-center justify-center shadow-lg mb-2.5 text-slate-900" style="background-color: ${sub.iconBadgeBg || '#7dd3fc'};">
+              ${renderSubjectLogo(sub)}
+            </div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-200 mb-1">${escapeHtml(sub.badge || "")}</p>
+            <h1 class="font-serif-title font-black text-2xl sm:text-3xl md:text-4xl text-white drop-shadow-xs">
+              ${escapeHtml(sub.name)}
+            </h1>
+          </div>
+        </section>
+
+        <section class="max-w-xl md:max-w-4xl mx-auto px-4 sm:px-6 pt-9 pb-16">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-serif-title font-bold text-2xl theme-text mx-auto">Select Your Semester</h2>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
+            ${sub.semesters.map(sem => `
+              <div class="relative group">
+                <button
+                  type="button"
+                  onclick="openSemester('${sub.id}', '${sem.id}')"
+                  class="subject-guide-box w-full py-7 md:py-9 px-4 flex flex-col items-center justify-center text-center focus:outline-none"
+                >
+                  <span class="font-bold text-base sm:text-lg theme-text">${escapeHtml(sem.name)}</span>
+                </button>
+                ${isCreator() ? `
+                  <div class="absolute top-2 right-2 flex gap-1">
+                    <button type="button" onclick="openRenameSemesterModal('${sub.id}', '${sem.id}')" class="px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-bold">✎</button>
+                    <button type="button" onclick="deleteSemester('${sub.id}', '${sem.id}')" class="px-2 py-0.5 rounded bg-red-600 text-white text-[11px] font-bold">✕</button>
+                  </div>
+                ` : ""}
+              </div>
+            `).join("")}
+
+            ${isCreator() ? `
+              <button
+                type="button"
+                onclick="openAddSemesterModal('${sub.id}')"
+                class="rounded-xl border-2 border-dashed border-blue-500/70 py-7 md:py-9 px-4 flex flex-col items-center justify-center text-blue-500 hover:bg-blue-500/10 font-bold text-sm transition-colors"
+              >
+                <span class="text-2xl mb-1">+</span>
+                <span>Add Semester</span>
+              </button>
+            ` : ""}
+          </div>
+        </section>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSemester(subjectId, semId) {
+      const res = findSemester(subjectId, semId);
+      if (!res) return;
+      const { sub, sem } = res;
+      appState.view = "semester";
+      appState.subjectId = subjectId;
+      appState.semId = semId;
+
+      const main = document.getElementById("main-view-container");
+      const bannerBg = sem.banner || sub.banner;
+      const circleBg = sem.iconBadgeBg || sub.iconBadgeBg || "#7dd3fc";
+
+      let majorsHtml = "";
+      if (sem.majors.length > 0) {
+        majorsHtml = sem.majors.map((major, idx) => {
+          const accent = idx % 2 === 0 ? "accent-coral" : "accent-emerald";
+          return `
+            <div class="relative">
+              <button
+                type="button"
+                onclick="openMajor('${sub.id}', '${sem.id}', '${major.id}')"
+                class="litchart-card ${accent} w-full text-left py-5 pr-5 flex items-center justify-between group focus:outline-none"
+              >
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600 mb-1">
+                    ${escapeHtml(major.code)}
+                  </p>
+                  <h3 class="font-serif-title font-bold text-lg sm:text-xl theme-text group-hover:text-blue-500 transition-colors">
+                    ${escapeHtml(major.title)}
+                  </h3>
+                </div>
+                <span class="theme-muted group-hover:translate-x-1 transition-transform text-xl font-bold pl-3">&rarr;</span>
+              </button>
+              ${canEditContent() ? `
+                <div class="flex justify-end gap-1.5 mt-1.5">
+                  <button type="button" onclick="openEditMajorModal('${sub.id}', '${sem.id}', '${major.id}')" class="edit-pill">✎ Edit Major</button>
+                  <button type="button" onclick="deleteMajor('${sub.id}', '${sem.id}', '${major.id}')" class="delete-pill">Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+      } else {
+        majorsHtml = `
+          <div class="md:col-span-2 border border-dashed rounded-xl p-10 text-center theme-subtle">
+            <p class="font-serif-title font-bold text-lg theme-text mb-1">${escapeHtml(sem.name)} Ready</p>
+            <p class="text-sm theme-muted">No major papers added yet.</p>
+          </div>
+        `;
+      }
+
+      main.innerHTML = `
+        <section class="relative w-full h-52 sm:h-60 md:h-64 overflow-hidden bg-slate-900">
+          <img src="${bannerBg}" alt="${escapeHtml(sem.topTitle)}" class="w-full h-full object-cover opacity-90 block" />
+          <div class="absolute inset-0 bg-slate-950/40"></div>
+
+          <div class="absolute top-3.5 left-4 z-10">
+            <button type="button" onclick="openSubject('${sub.id}')" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-semibold flex items-center gap-1.5 backdrop-blur-xs">
+              <span>&larr;</span><span>${escapeHtml(sub.name)}</span>
+            </button>
+          </div>
+
+          ${isCreator() ? `
+            <div class="absolute top-3.5 right-4 z-10">
+              <button type="button" onclick="openSemesterBannerEditor('${sub.id}', '${sem.id}')" class="edit-pill">✎ Edit Top Banner</button>
+            </div>
+          ` : ""}
+
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+            <div class="w-16 h-16 p-3.5 rounded-full flex items-center justify-center shadow-lg mb-2.5 text-slate-900" style="background-color: ${circleBg};">
+              ${sem.customLogo ? `<img src="${sem.customLogo}" class="w-8 h-8 object-contain rounded" />` : renderSubjectLogo(sub)}
+            </div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-200 mb-1">${escapeHtml(sem.topTag || "")}</p>
+            <h1 class="font-serif-title font-black text-2xl sm:text-3xl md:text-4xl text-white drop-shadow-xs">
+              ${escapeHtml(sem.topTitle || (sub.name + " — " + sem.name))}
+            </h1>
+          </div>
+        </section>
+
+        <section class="max-w-xl md:max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+          <div class="flex items-center justify-between mb-5">
+            <h2 class="font-serif-title font-bold text-xl sm:text-2xl theme-text">Subjects &amp; Topics</h2>
+            ${canEditContent() ? `
+              <button type="button" onclick="openAddMajorModal('${sub.id}', '${sem.id}')" class="edit-pill">+ Add Major Box</button>
+            ` : ""}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            ${majorsHtml}
+          </div>
+        </section>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openMajor(subjectId, semId, majorId, filterCategory = "All") {
+      const res = findMajor(subjectId, semId, majorId);
+      if (!res) return;
+      const { sub, sem, major } = res;
+
+      appState.view = "major";
+      appState.subjectId = subjectId;
+      appState.semId = semId;
+      appState.majorId = majorId;
+      appState.filterCategory = filterCategory;
+
+      const catSet = new Set(["All", "Syllabus", "MCQ", "Question Bank"]);
+      major.units.forEach(u => u.items.forEach(it => {
+        if (it.category && it.category.trim()) catSet.add(it.category.trim());
+      }));
+      const categories = Array.from(catSet);
+
+      const tabsHtml = categories.map(cat => {
+        const active = filterCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="openMajor('${sub.id}', '${sem.id}', '${major.id}', '${escapeHtml(cat).replace(/'/g, "\\'")}')"
+            class="px-4 py-2 rounded-lg text-sm font-bold border transition-all focus:outline-none ${
+              active
+                ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+                : "theme-card hover:opacity-80"
+            }"
+            ${active && appState.darkMode ? 'style="background:#2563eb;border-color:#2563eb;color:#fff;"' : ""}
+          >${escapeHtml(cat)}</button>
+        `;
+      }).join("");
+
+      let unitsHtml = "";
+      major.units.forEach((unit) => {
+        const filteredItems = unit.items.filter(it => filterCategory === "All" || it.category === filterCategory);
+        if (filteredItems.length === 0 && !canEditContent()) return;
+
+        const cardsHtml = filteredItems.map((it) => {
+          const isSyllabus = it.category.toLowerCase() === "syllabus" || it.mode === "drive_links";
+          const accent = isSyllabus ? "accent-coral" : (it.category.toLowerCase().includes("mcq") ? "accent-purple" : "accent-emerald");
+          return `
+            <div class="relative">
+              <button
+                type="button"
+                onclick="openItem('${sub.id}', '${sem.id}', '${major.id}', '${it.id}')"
+                class="litchart-card ${accent} w-full text-left py-4 pr-5 flex items-center justify-between focus:outline-none"
+              >
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-sky-600 mb-1">${escapeHtml(it.category)}</span>
+                  <h4 class="font-serif-title font-bold text-base sm:text-lg theme-text">
+                    ${escapeHtml(it.title)}
+                  </h4>
+                </div>
+                <span class="theme-muted text-lg font-bold pl-3">&rarr;</span>
+              </button>
+              ${canEditContent() ? `
+                <div class="flex justify-end gap-1.5 mt-1.5">
+                  <button type="button" onclick="openEditBoxModal('${sub.id}', '${sem.id}', '${major.id}', '${unit.id}', '${it.id}')" class="edit-pill">✎ Edit Box</button>
+                  <button type="button" onclick="deleteUnitBox('${sub.id}', '${sem.id}', '${major.id}', '${unit.id}', '${it.id}')" class="delete-pill">Delete</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        unitsHtml += `
+          <div class="mb-9">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-6 rounded-xs inline-block" style="background-color: var(--text-main);"></span>
+                <h3 class="font-serif-title font-bold text-lg sm:text-xl theme-text">${escapeHtml(unit.name)}</h3>
+              </div>
+              ${canEditContent() ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="openAddBoxModal('${sub.id}', '${sem.id}', '${major.id}', '${unit.id}')" class="edit-pill">+ Add Box</button>
+                  <button type="button" onclick="openRenameUnitModal('${sub.id}', '${sem.id}', '${major.id}', '${unit.id}')" class="px-2.5 py-1 rounded-full bg-slate-700 text-white text-xs font-bold">Rename</button>
+                  <button type="button" onclick="deleteUnit('${sub.id}', '${sem.id}', '${major.id}', '${unit.id}')" class="delete-pill">✕</button>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+              ${cardsHtml || `<p class="text-sm theme-muted italic">No boxes in this filter yet.</p>`}
+            </div>
+          </div>
+        `;
+      });
+
+      const bannerBg = major.banner || sub.banner;
+      const circleBg = major.iconBadgeBg || sub.iconBadgeBg || "#7dd3fc";
+
+      const main = document.getElementById("main-view-container");
+      main.innerHTML = `
+        <section class="relative w-full h-52 sm:h-60 md:h-64 overflow-hidden bg-slate-900">
+          <img src="${bannerBg}" alt="${escapeHtml(major.title)}" class="w-full h-full object-cover opacity-90 block" />
+          <div class="absolute inset-0 bg-slate-950/40"></div>
+
+          <div class="absolute top-3.5 left-4 z-10">
+            <button type="button" onclick="openSemester('${sub.id}', '${sem.id}')" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white text-xs font-semibold flex items-center gap-1.5 backdrop-blur-xs">
+              <span>&larr;</span><span>${escapeHtml(sem.name)}</span>
+            </button>
+          </div>
+
+          ${isCreator() ? `
+            <div class="absolute top-3.5 right-4 z-10">
+              <button type="button" onclick="openMajorBannerEditor('${sub.id}', '${sem.id}', '${major.id}')" class="edit-pill">✎ Edit Top Banner</button>
+            </div>
+          ` : ""}
+
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+            <div class="w-16 h-16 p-3.5 rounded-full flex items-center justify-center shadow-lg mb-2.5 text-slate-900" style="background-color: ${circleBg};">
+              ${major.customLogo ? `<img src="${major.customLogo}" class="w-8 h-8 object-contain rounded" />` : renderSubjectLogo(sub)}
+            </div>
+            <p class="text-xs font-bold uppercase tracking-widest text-sky-200 mb-1">${escapeHtml(major.code)}</p>
+            <h1 class="font-serif-title font-black text-2xl sm:text-3xl md:text-4xl text-white drop-shadow-xs">
+              ${escapeHtml(major.title)}
+            </h1>
+          </div>
+        </section>
+
+        <section class="max-w-xl md:max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b" style="border-color: var(--border-color);">
+            <div class="flex flex-wrap items-center gap-2">
+              ${tabsHtml}
+            </div>
+            ${canEditContent() ? `
+              <button type="button" onclick="openAddUnitModal('${sub.id}', '${sem.id}', '${major.id}')" class="edit-pill">+ Add Unit</button>
+            ` : ""}
+          </div>
+
+          <div>
+            ${unitsHtml || `
+              <div class="border border-dashed rounded-xl p-10 text-center theme-subtle">
+                <p class="font-serif-title font-bold text-lg theme-text mb-1">No Units Yet</p>
+                <p class="text-sm theme-muted">Log in as Creator or Editor to add Unit - 1 and study boxes.</p>
+              </div>
+            `}
+          </div>
+        </section>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatOrderedContent(rawText) {
+      if (!rawText || !rawText.trim()) {
+        return `<p class="theme-muted italic text-center py-8">No content added yet.</p>`;
+      }
+      const blocks = rawText.replace(/\r\n/g, "\n").split(/\n\s*\n/);
+      let html = "";
+
+      blocks.forEach((block) => {
+        const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+        if (lines.length === 0) return;
+
+        const first = lines[0];
+        const isNumberedOrQ = /^(Q\s*\d+|Question\s*\d+|\d+[\.\)])\s+/i.test(first);
+        const hasOptionsOrAns = lines.some(l => /^(\([A-Da-d]\)|[A-Da-d][\.\)]|Answer\s*:|Ans\s*:)/i.test(l));
+
+        if (isNumberedOrQ || hasOptionsOrAns) {
+          html += `<div class="qa-card">`;
+          lines.forEach((line, idx) => {
+            if (/^(Answer|Ans)\s*:/i.test(line)) {
+              html += `<p class="text-sm font-bold text-emerald-600 mt-2 mb-0">${escapeHtml(line)}</p>`;
+            } else if (/^(\([A-Da-d]\)|[A-Da-d][\.\)])\s*/i.test(line)) {
+              html += `<p class="text-sm theme-text pl-3 mb-1">${escapeHtml(line)}</p>`;
+            } else if (/^[-•*]\s+/.test(line)) {
+              html += `<p class="text-sm sm:text-base theme-text pl-3 mb-1.5">&bull; ${escapeHtml(line.replace(/^[-•*]\s+/, ""))}</p>`;
+            } else if (idx === 0) {
+              html += `<p class="font-bold text-base theme-text mb-2">${escapeHtml(line)}</p>`;
+            } else {
+              html += `<p class="text-sm sm:text-base theme-text mb-1.5">${escapeHtml(line)}</p>`;
+            }
+          });
+          html += `</div>`;
+        } else if (lines.length === 1 && first.length < 75 && !first.endsWith(".")) {
+          html += `<h3>${escapeHtml(first)}</h3>`;
+        } else {
+          lines.forEach((line) => {
+            if (/^[-•*]\s+/.test(line)) {
+              html += `<p class="pl-4 mb-2">&bull; ${escapeHtml(line.replace(/^[-•*]\s+/, ""))}</p>`;
+            } else {
+              html += `<p>${escapeHtml(line)}</p>`;
+            }
+          });
+        }
+      });
+      return html;
+    }
+
+    function openItem(subjectId, semId, majorId, itemId) {
+      const res = findUnitItem(subjectId, semId, majorId, itemId);
+      if (!res) return;
+      const { sub, sem, major, unit, item } = res;
+
+      appState.view = "item";
+      appState.subjectId = subjectId;
+      appState.semId = semId;
+      appState.majorId = majorId;
+      appState.itemId = itemId;
+
+      const isDriveMode = item.mode === "drive_links";
+      const bannerBg = item.topBanner || major.readingBanner || BANNERS.blueClouds;
+
+      let bodyHtml = "";
+      if (isDriveMode) {
+        const links = item.links || [];
+        const linksHtml = links.length > 0
+          ? links.map((lnk) => `
+              <div class="theme-card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-500/15 text-blue-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-serif-title font-bold text-base sm:text-lg theme-text leading-snug">${escapeHtml(lnk.name)}</h3>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  <a
+                    href="${escapeHtml(lnk.url)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-bold text-sm inline-flex items-center gap-1.5 shadow-sm transition-colors"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                    <span>PDF</span>
+                  </a>
+                  ${canEditContent() ? `
+                    <button type="button" onclick="openEditDriveLinkModal('${lnk.id}')" class="edit-pill">✎</button>
+                    <button type="button" onclick="deleteDriveLink('${lnk.id}')" class="delete-pill">✕</button>
+                  ` : ""}
+                </div>
+              </div>
+            `).join("")
+          : `<div class="border border-dashed rounded-xl p-8 text-center theme-subtle"><p class="text-sm theme-muted">No Google Drive PDF links added yet.</p></div>`;
+
+        bodyHtml = `
+          <div class="space-y-3.5">${linksHtml}</div>
+          ${canEditContent() ? `
+            <div class="mt-8 theme-card rounded-2xl p-5 border-2 border-dashed border-blue-500/60">
+              <h3 class="font-serif-title font-bold text-base theme-text mb-3">+ Add Google Drive PDF Box</h3>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1">Box Name / Topic Title</label>
+                  <input id="new-drive-name" type="text" placeholder="e.g., Unit 1 - Complete Syllabus Notes" class="theme-input w-full px-3.5 py-2.5 rounded-lg text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1">Google Drive Link</label>
+                  <input id="new-drive-url" type="url" placeholder="https://drive.google.com/file/d/..." class="theme-input w-full px-3.5 py-2.5 rounded-lg text-sm" />
+                </div>
+                <button type="button" onclick="addDriveLink()" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm">
+                  + Add PDF Link Box
+                </button>
+              </div>
+            </div>
+          ` : ""}
+        `;
+      } else {
+        bodyHtml = `
+          ${canEditContent() ? `
+            <div class="mb-8 theme-card rounded-2xl p-5 border-2 border-dashed border-blue-500/60">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-serif-title font-bold text-base theme-text">✎ Copy-Paste Text Editor (${escapeHtml(item.category)})</h3>
+                <button type="button" onclick="saveItemRawText()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  Save Ordered Text
+                </button>
+              </div>
+              <p class="text-xs theme-muted mb-2.5">Paste your questions, answers, or MCQs below. Blank lines separate each card automatically, and lines starting with <code>Answer:</code> highlight in green.</p>
+              <textarea id="item-raw-textarea" rows="10" class="theme-input w-full p-3.5 rounded-xl text-sm font-mono leading-relaxed">${escapeHtml(item.rawText || "")}</textarea>
+            </div>
+          ` : ""}
+
+          <div class="reading-prose">
+            ${formatOrderedContent(item.rawText)}
+          </div>
+        `;
+      }
+
+      const main = document.getElementById("main-view-container");
+      main.innerHTML = `
+        <section class="relative w-full h-48 sm:h-56 overflow-hidden bg-slate-900">
+          <img src="${bannerBg}" alt="${escapeHtml(item.title)}" class="absolute inset-0 w-full h-full object-cover opacity-90 block" />
+          <div class="absolute inset-0 bg-slate-950/45"></div>
+
+          <div class="relative z-10 max-w-xl md:max-w-3xl mx-auto px-5 py-4 h-full flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold tracking-wide">
+              <button
+                type="button"
+                onclick="openMajor('${sub.id}', '${sem.id}', '${major.id}', '${escapeHtml(appState.filterCategory).replace(/'/g, "\\'")}')"
+                class="px-3 py-1 rounded-md bg-black/40 hover:bg-black/60 backdrop-blur-xs flex items-center gap-1.5"
+              >
+                <span>&larr;</span><span>${escapeHtml(item.unitBadge || unit.name)}</span>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-md bg-black/40 backdrop-blur-xs uppercase tracking-wider text-sky-200">
+                  ${escapeHtml(item.majorBadge || major.code)}
+                </span>
+                ${isCreator() ? `
+                  <button type="button" onclick="openItemBannerEditor()" class="edit-pill">✎ Top</button>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="my-auto py-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-sky-200 mb-1">${escapeHtml(item.category)}</span>
+              <h1 class="font-serif-title font-black text-2xl sm:text-3xl leading-snug text-white drop-shadow-xs">
+                ${escapeHtml(item.title)}
+              </h1>
+            </div>
+
+            <div></div>
+          </div>
+        </section>
+
+        <article class="max-w-xl md:max-w-3xl mx-auto px-5 pt-8 pb-16">
+          ${bodyHtml}
+        </article>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHelpPage() {
+      appState.view = "help";
+      const main = document.getElementById("main-view-container");
+      const moonSrc = SITE_DATA.home.redMoonImage || "red_moon_help.png";
+      const helpTitle = SITE_DATA.home.helpTitle || "UNISTUDY";
+
+      main.innerHTML = `
+        <section class="help-page-surface flex flex-col items-center justify-center px-4 py-14 text-center">
+          <div class="help-stars-layer"></div>
+
+          ${isCreator() ? `
+            <div class="absolute top-4 right-4 z-20">
+              <button type="button" onclick="openHelpEditor()" class="edit-pill">✎ Edit Moon &amp; Text</button>
+            </div>
+          ` : ""}
+
+          <div class="relative z-10 max-w-lg w-full flex flex-col items-center justify-center">
+            <img
+              id="secret-red-moon"
+              src="${moonSrc}"
+              alt="Red Moon"
+              class="red-moon-glow w-80 sm:w-96 md:w-[440px] max-w-[92vw] h-auto object-contain select-none cursor-pointer hover:scale-[1.03]"
+            />
+            <h1 class="font-serif-title font-black text-3xl sm:text-4xl tracking-widest theme-text mt-6">
+              ${escapeHtml(helpTitle)}
+            </h1>
+          </div>
+        </section>
+      `;
+
+      const moonEl = document.getElementById("secret-red-moon");
+      bindDoubleTap(moonEl, () => openLoginPage());
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHelpEditor() {
+      if (!isCreator()) return;
+      openModal("Edit Help Page (Moon & Text)", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Moon Image (Path / URL or Upload)</label>
+            <input id="ed-help-moon" type="text" value="${escapeHtml(SITE_DATA.home.redMoonImage || 'red_moon_help.png')}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-help-moon')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Display Text</label>
+            <input id="ed-help-title" type="text" value="${escapeHtml(SITE_DATA.home.helpTitle || 'UNISTUDY')}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveHelpEdit()" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveHelpEdit() {
+      if (!isCreator()) return;
+      SITE_DATA.home.redMoonImage = document.getElementById("ed-help-moon").value.trim() || SITE_DATA.home.redMoonImage;
+      SITE_DATA.home.helpTitle = document.getElementById("ed-help-title").value.trim() || "UNISTUDY";
+      saveSiteData(true);
+      closeAppModal();
+      openHelpPage();
+    }
+
+    function openLoginPage() {
+      appState.view = "login";
+      const main = document.getElementById("main-view-container");
+
+      main.innerHTML = `
+        <section class="help-page-surface flex items-center justify-center px-5 py-16">
+          <div class="theme-card rounded-2xl w-full max-w-sm p-7 shadow-xl border-2" style="border-color: var(--border-color);">
+            <div class="text-center mb-6">
+              <h1 class="font-serif-title font-bold text-2xl theme-text">Portal Access</h1>
+              <p class="text-xs theme-muted mt-1">Select role and enter password</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">User Role</label>
+                <select id="login-role-select" class="theme-input w-full px-4 py-3 rounded-xl text-sm font-semibold">
+                  <option value="creator">Creator</option>
+                  <option value="editor">Editor</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider theme-muted mb-1.5">Password</label>
+                <input
+                  id="login-password-input"
+                  type="password"
+                  placeholder="Enter password"
+                  autocomplete="off"
+                  class="theme-input w-full px-4 py-3 rounded-xl text-sm"
+                  required
+                />
+              </div>
+
+              <p id="login-error-msg" class="hidden text-xs font-bold text-red-500 text-center"></p>
+
+              <button
+                type="submit"
+                class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-colors"
+                ${appState.darkMode ? 'style="background:#2563eb;"' : ""}
+              >
+                Login
+              </button>
+
+              <button
+                type="button"
+                onclick="openHelpPage()"
+                class="w-full py-2 text-xs font-semibold theme-muted hover:underline"
+              >
+                Cancel
+              </button>
+            </form>
+          </div>
+        </section>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const role = document.getElementById("login-role-select").value;
+      const pwd = document.getElementById("login-password-input").value.trim();
+      const err = document.getElementById("login-error-msg");
+
+      if (role === "creator" && pwd === "creat001") {
+        appState.role = "creator";
+        syncHeaderAndNav();
+        showToast("Logged in as Creator — Full editing unlocked!");
+        goHome();
+      } else if (role === "editor" && pwd === "edit002") {
+        appState.role = "editor";
+        syncHeaderAndNav();
+        showToast("Logged in as Editor — Major & Unit editing unlocked!");
+        goHome();
+      } else {
+        err.textContent = "Incorrect password for " + (role === "creator" ? "Creator" : "Editor") + ".";
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      appState.role = null;
+      syncHeaderAndNav();
+      showToast("Logged out of editing mode.");
+      renderCurrentView();
+    }
+
+    function handleImageFileInput(fileInput, targetTextInputId, previewImgId = null) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const target = document.getElementById(targetTextInputId);
+        if (target) target.value = reader.result;
+        if (previewImgId) {
+          const pImg = document.getElementById(previewImgId);
+          if (pImg) pImg.src = reader.result;
+        }
+        showToast("Image loaded! Click Save to apply.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function bannerSelectorHtml(selectId, currentVal) {
+      const opts = Object.entries(BANNERS).map(([k, v]) =>
+        `<option value="${v}" ${currentVal === v ? "selected" : ""}>${k} (${v})</option>`
+      ).join("");
+      return `
+        <select onchange="document.getElementById('${selectId}').value=this.value" class="theme-input w-full px-3 py-2 rounded-lg text-xs mb-1.5">
+          <option value="">-- Choose Preset Banner --</option>
+          ${opts}
+        </select>
+      `;
+    }
+
+    function openModal(title, html) {
+      document.getElementById("app-modal-title").textContent = title;
+      document.getElementById("app-modal-body").innerHTML = html;
+      document.getElementById("app-modal-backdrop").classList.remove("hidden");
+    }
+    function closeAppModal() {
+      document.getElementById("app-modal-backdrop").classList.add("hidden");
+    }
+
+    function openLogoEditor() {
+      if (!isCreator()) return;
+      openModal("Edit Header Eye Logo", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Logo Image Path / URL</label>
+            <input id="ed-logo-url" type="text" value="${escapeHtml(SITE_DATA.home.eyeLogo)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Or Upload New Logo Image</label>
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-logo-url')" class="text-xs theme-muted" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveLogoEdit()" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save Logo</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveLogoEdit() {
+      if (!isCreator()) return;
+      const val = document.getElementById("ed-logo-url").value.trim();
+      if (val) SITE_DATA.home.eyeLogo = val;
+      saveSiteData(true);
+      syncHeaderAndNav();
+      closeAppModal();
+    }
+
+    function openHeroEditor() {
+      if (!isCreator()) return;
+      const curH = Number(SITE_DATA.home.heroHeight) || 460;
+      const lightSrc = SITE_DATA.home.heroImage || "hero_study_art.jpg";
+      const darkSrc = SITE_DATA.home.akatsukiHeroImage || "hero_akatsuki_dark.jpg";
+      openModal("Edit Home Hero Images, Length & Text", `
+        <div class="space-y-4">
+          <!-- Both Light Mode & Eye Dark Mode Images Side by Side -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl border theme-subtle">
+              <label class="block text-xs font-bold uppercase theme-muted mb-1.5">☀️ Light Mode Image</label>
+              <img id="prev-hero-light" src="${lightSrc}" alt="Light Hero Preview" class="w-full h-24 object-cover rounded-lg mb-2 border" style="border-color: var(--border-color);" />
+              <input id="ed-hero-img" type="text" value="${escapeHtml(lightSrc)}" oninput="document.getElementById('prev-hero-light').src=this.value" class="theme-input w-full px-2.5 py-1.5 rounded-lg text-xs" />
+              <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-hero-img', 'prev-hero-light')" class="text-[11px] theme-muted mt-1.5 w-full" />
+            </div>
+
+            <div class="p-3 rounded-xl border theme-subtle">
+              <label class="block text-xs font-bold uppercase theme-muted mb-1.5">👁️ Eye Dark Mode Image</label>
+              <img id="prev-hero-dark" src="${darkSrc}" alt="Eye Dark Hero Preview" class="w-full h-24 object-cover rounded-lg mb-2 border" style="border-color: var(--border-color);" />
+              <input id="ed-hero-dark-img" type="text" value="${escapeHtml(darkSrc)}" oninput="document.getElementById('prev-hero-dark').src=this.value" class="theme-input w-full px-2.5 py-1.5 rounded-lg text-xs" />
+              <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-hero-dark-img', 'prev-hero-dark')" class="text-[11px] theme-muted mt-1.5 w-full" />
+            </div>
+          </div>
+
+          <!-- Custom Image Length (Height) Control Only -->
+          <div class="p-3 rounded-xl border theme-subtle">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold uppercase theme-muted">Custom Image Length (Height)</label>
+              <span id="ed-hero-h-val" class="text-xs font-extrabold text-blue-500">${curH} px</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <input id="ed-hero-height-range" type="range" min="260" max="800" step="10" value="${curH}" oninput="document.getElementById('ed-hero-height-num').value=this.value; document.getElementById('ed-hero-h-val').textContent=this.value+' px';" class="flex-1 accent-blue-600 cursor-pointer" />
+              <input id="ed-hero-height-num" type="number" min="200" max="1000" value="${curH}" oninput="document.getElementById('ed-hero-height-range').value=this.value; document.getElementById('ed-hero-h-val').textContent=this.value+' px';" class="theme-input w-20 px-2 py-1 rounded-lg text-xs font-bold text-center" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Hero Heading Text</label>
+            <textarea id="ed-hero-title" rows="2" class="theme-input w-full px-3 py-2 rounded-lg text-sm">${escapeHtml(SITE_DATA.home.heroTitle)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Hero Subtitle Text</label>
+            <textarea id="ed-hero-sub" rows="2" class="theme-input w-full px-3 py-2 rounded-lg text-sm">${escapeHtml(SITE_DATA.home.heroSubtitle)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveHeroEdit()" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save Hero</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveHeroEdit() {
+      if (!isCreator()) return;
+      SITE_DATA.home.heroImage = document.getElementById("ed-hero-img").value.trim() || SITE_DATA.home.heroImage;
+      SITE_DATA.home.akatsukiHeroImage = document.getElementById("ed-hero-dark-img").value.trim() || SITE_DATA.home.akatsukiHeroImage;
+      const hVal = parseInt(document.getElementById("ed-hero-height-num").value, 10);
+      if (!isNaN(hVal) && hVal >= 200 && hVal <= 1000) SITE_DATA.home.heroHeight = hVal;
+      SITE_DATA.home.heroTitle = document.getElementById("ed-hero-title").value;
+      SITE_DATA.home.heroSubtitle = document.getElementById("ed-hero-sub").value;
+      saveSiteData(true);
+      closeAppModal();
+      renderHome();
+    }
+
+    function openFeatureEditor(idx) {
+      if (!isCreator()) return;
+      const feat = SITE_DATA.home.features[idx];
+      openModal("Edit Feature " + (idx + 1), `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Feature Image</label>
+            <input id="ed-feat-img" type="text" value="${escapeHtml(feat.image)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-feat-img')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Title</label>
+            <input id="ed-feat-title" type="text" value="${escapeHtml(feat.title)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Description</label>
+            <textarea id="ed-feat-desc" rows="3" class="theme-input w-full px-3 py-2 rounded-lg text-sm">${escapeHtml(feat.description)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveFeatureEdit(${idx})" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveFeatureEdit(idx) {
+      if (!isCreator()) return;
+      const f = SITE_DATA.home.features[idx];
+      f.image = document.getElementById("ed-feat-img").value.trim() || f.image;
+      f.title = document.getElementById("ed-feat-title").value.trim();
+      f.description = document.getElementById("ed-feat-desc").value.trim();
+      saveSiteData(true);
+      closeAppModal();
+      renderHome();
+    }
+
+    function openAddSemesterModal(subId) {
+      if (!isCreator()) return;
+      const sub = findSubject(subId);
+      openModal("Add Semester to " + sub.name, `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Semester Name</label>
+            <input id="ed-new-sem-name" type="text" placeholder="e.g., Sem 7" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Top Tag (optional)</label>
+            <input id="ed-new-sem-tag" type="text" placeholder="e.g., MAJOR - 17 TO 19" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveNewSemester('${subId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Semester</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveNewSemester(subId) {
+      if (!isCreator()) return;
+      const sub = findSubject(subId);
+      const name = document.getElementById("ed-new-sem-name").value.trim();
+      const tag = document.getElementById("ed-new-sem-tag").value.trim();
+      if (!name) return;
+      sub.semesters.push({
+        id: "sem_" + Date.now(),
+        name,
+        topTag: tag || name.toUpperCase(),
+        topTitle: sub.name + " — " + name,
+        banner: sub.banner,
+        iconBadgeBg: sub.iconBadgeBg,
+        customLogo: "",
+        majors: []
+      });
+      saveSiteData(true);
+      closeAppModal();
+      renderMenuAccordion();
+      if (appState.view === "subject") openSubject(subId);
+    }
+
+    function openRenameSemesterModal(subId, semId) {
+      if (!isCreator()) return;
+      const res = findSemester(subId, semId);
+      if (!res) return;
+      openModal("Rename Semester", `
+        <div class="space-y-3">
+          <input id="ed-ren-sem" type="text" value="${escapeHtml(res.sem.name)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveRenameSemester('${subId}', '${semId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save Name</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveRenameSemester(subId, semId) {
+      if (!isCreator()) return;
+      const res = findSemester(subId, semId);
+      const newName = document.getElementById("ed-ren-sem").value.trim();
+      if (res && newName) {
+        res.sem.name = newName;
+        res.sem.topTitle = res.sub.name + " — " + newName;
+        saveSiteData(true);
+        closeAppModal();
+        renderMenuAccordion();
+        if (appState.view === "subject") openSubject(subId);
+      }
+    }
+
+    function deleteSemester(subId, semId) {
+      if (!isCreator()) return;
+      const sub = findSubject(subId);
+      if (!sub) return;
+      sub.semesters = sub.semesters.filter(s => s.id !== semId);
+      saveSiteData(true);
+      renderMenuAccordion();
+      if (appState.view === "subject") openSubject(subId);
+      else if (appState.view === "semester" && appState.semId === semId) openSubject(subId);
+    }
+
+    function openSubjectBannerEditor(subId) {
+      if (!isCreator()) return;
+      const sub = findSubject(subId);
+      openModal("Edit Subject Top Banner", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Subject Name</label>
+            <input id="ed-sb-name" type="text" value="${escapeHtml(sub.name)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Top Tag (e.g., B.A. ENGLISH)</label>
+            <input id="ed-sb-tag" type="text" value="${escapeHtml(sub.badge || "")}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Background Banner Image</label>
+            ${bannerSelectorHtml("ed-sb-banner", sub.banner)}
+            <input id="ed-sb-banner" type="text" value="${escapeHtml(sub.banner)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-sb-banner')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Circled Logo Image (optional) &amp; Color</label>
+            <div class="flex gap-2 items-center">
+              <input id="ed-sb-logo" type="text" value="${escapeHtml(sub.customLogo || "")}" placeholder="Leave blank for default icon" class="theme-input flex-1 px-3 py-2 rounded-lg text-sm" />
+              <input id="ed-sb-color" type="color" value="${sub.iconBadgeBg || '#7dd3fc'}" class="w-10 h-10 rounded cursor-pointer" />
+            </div>
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-sb-logo')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveSubjectBanner('${subId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveSubjectBanner(subId) {
+      if (!isCreator()) return;
+      const sub = findSubject(subId);
+      sub.name = document.getElementById("ed-sb-name").value.trim() || sub.name;
+      sub.badge = document.getElementById("ed-sb-tag").value.trim();
+      sub.banner = document.getElementById("ed-sb-banner").value.trim() || sub.banner;
+      sub.customLogo = document.getElementById("ed-sb-logo").value.trim();
+      sub.iconBadgeBg = document.getElementById("ed-sb-color").value;
+      saveSiteData(true);
+      syncHeaderAndNav();
+      closeAppModal();
+      openSubject(subId);
+    }
+
+    function openSemesterBannerEditor(subId, semId) {
+      if (!isCreator()) return;
+      const { sub, sem } = findSemester(subId, semId);
+      openModal("Edit Semester Top Banner", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Main Banner Title</label>
+            <input id="ed-smb-title" type="text" value="${escapeHtml(sem.topTitle)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Top Tag (e.g., MAJOR - 14 TO 16)</label>
+            <input id="ed-smb-tag" type="text" value="${escapeHtml(sem.topTag || "")}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Background Banner Image</label>
+            ${bannerSelectorHtml("ed-smb-banner", sem.banner || sub.banner)}
+            <input id="ed-smb-banner" type="text" value="${escapeHtml(sem.banner || sub.banner)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-smb-banner')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Circled Logo &amp; Color</label>
+            <div class="flex gap-2 items-center">
+              <input id="ed-smb-logo" type="text" value="${escapeHtml(sem.customLogo || "")}" placeholder="Optional custom logo" class="theme-input flex-1 px-3 py-2 rounded-lg text-sm" />
+              <input id="ed-smb-color" type="color" value="${sem.iconBadgeBg || sub.iconBadgeBg || '#7dd3fc'}" class="w-10 h-10 rounded cursor-pointer" />
+            </div>
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-smb-logo')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveSemesterBanner('${subId}', '${semId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveSemesterBanner(subId, semId) {
+      if (!isCreator()) return;
+      const { sem } = findSemester(subId, semId);
+      sem.topTitle = document.getElementById("ed-smb-title").value.trim() || sem.topTitle;
+      sem.topTag = document.getElementById("ed-smb-tag").value.trim();
+      sem.banner = document.getElementById("ed-smb-banner").value.trim() || sem.banner;
+      sem.customLogo = document.getElementById("ed-smb-logo").value.trim();
+      sem.iconBadgeBg = document.getElementById("ed-smb-color").value;
+      saveSiteData(true);
+      closeAppModal();
+      openSemester(subId, semId);
+    }
+
+    function openMajorBannerEditor(subId, semId, majorId) {
+      if (!isCreator()) return;
+      const { sub, major } = findMajor(subId, semId, majorId);
+      openModal("Edit Major Top Banner", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Major Title</label>
+            <input id="ed-mb-title" type="text" value="${escapeHtml(major.title)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Major Tag (e.g., MAJOR - 14)</label>
+            <input id="ed-mb-code" type="text" value="${escapeHtml(major.code)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Background Banner Image</label>
+            ${bannerSelectorHtml("ed-mb-banner", major.banner || sub.banner)}
+            <input id="ed-mb-banner" type="text" value="${escapeHtml(major.banner || sub.banner)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-mb-banner')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Circled Logo &amp; Color</label>
+            <div class="flex gap-2 items-center">
+              <input id="ed-mb-logo" type="text" value="${escapeHtml(major.customLogo || "")}" placeholder="Optional custom logo" class="theme-input flex-1 px-3 py-2 rounded-lg text-sm" />
+              <input id="ed-mb-color" type="color" value="${major.iconBadgeBg || sub.iconBadgeBg || '#7dd3fc'}" class="w-10 h-10 rounded cursor-pointer" />
+            </div>
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-mb-logo')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveMajorBanner('${subId}', '${semId}', '${majorId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveMajorBanner(subId, semId, majorId) {
+      if (!isCreator()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      major.title = document.getElementById("ed-mb-title").value.trim() || major.title;
+      major.code = document.getElementById("ed-mb-code").value.trim();
+      major.banner = document.getElementById("ed-mb-banner").value.trim() || major.banner;
+      major.customLogo = document.getElementById("ed-mb-logo").value.trim();
+      major.iconBadgeBg = document.getElementById("ed-mb-color").value;
+      saveSiteData(true);
+      closeAppModal();
+      openMajor(subId, semId, majorId, appState.filterCategory);
+    }
+
+    function openItemBannerEditor() {
+      if (!isCreator()) return;
+      const { major, unit, item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      openModal("Edit Page Top Banner", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Page Title</label>
+            <input id="ed-ib-title" type="text" value="${escapeHtml(item.title)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold uppercase theme-muted mb-1">Left Unit Badge</label>
+              <input id="ed-ib-unit" type="text" value="${escapeHtml(item.unitBadge || unit.name)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase theme-muted mb-1">Right Major Badge</label>
+              <input id="ed-ib-major" type="text" value="${escapeHtml(item.majorBadge || major.code)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Background Banner Image</label>
+            ${bannerSelectorHtml("ed-ib-banner", item.topBanner || BANNERS.blueClouds)}
+            <input id="ed-ib-banner" type="text" value="${escapeHtml(item.topBanner || BANNERS.blueClouds)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+            <input type="file" accept="image/*" onchange="handleImageFileInput(this, 'ed-ib-banner')" class="text-xs theme-muted mt-1" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveItemBanner()" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveItemBanner() {
+      if (!isCreator()) return;
+      const { item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      item.title = document.getElementById("ed-ib-title").value.trim() || item.title;
+      item.unitBadge = document.getElementById("ed-ib-unit").value.trim();
+      item.majorBadge = document.getElementById("ed-ib-major").value.trim();
+      item.topBanner = document.getElementById("ed-ib-banner").value.trim() || item.topBanner;
+      saveSiteData(true);
+      closeAppModal();
+      openItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+    }
+
+    function openAddMajorModal(subId, semId) {
+      if (!canEditContent()) return;
+      openModal("Add New Major Box", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Major Tag (e.g., MAJOR - 15)</label>
+            <input id="ed-new-maj-code" type="text" placeholder="MAJOR - 15" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Main Title</label>
+            <input id="ed-new-maj-title" type="text" placeholder="e.g., Indian Writing in English" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveNewMajor('${subId}', '${semId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Major</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveNewMajor(subId, semId) {
+      if (!canEditContent()) return;
+      const { sub, sem } = findSemester(subId, semId);
+      const code = document.getElementById("ed-new-maj-code").value.trim() || "MAJOR";
+      const title = document.getElementById("ed-new-maj-title").value.trim();
+      if (!title) return;
+      sem.majors.push({
+        id: "maj_" + Date.now(),
+        code,
+        title,
+        banner: BANNERS.tealClouds,
+        readingBanner: BANNERS.blueClouds,
+        iconBadgeBg: sub.iconBadgeBg,
+        customLogo: "",
+        units: [{ id: "u_" + Date.now(), name: "Unit - 1", items: [] }]
+      });
+      saveSiteData(true);
+      closeAppModal();
+      openSemester(subId, semId);
+    }
+
+    function openEditMajorModal(subId, semId, majorId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      openModal("Edit Major Box", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Major Tag</label>
+            <input id="ed-maj-code" type="text" value="${escapeHtml(major.code)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Main Title</label>
+            <input id="ed-maj-title" type="text" value="${escapeHtml(major.title)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveEditMajor('${subId}', '${semId}', '${majorId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveEditMajor(subId, semId, majorId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      major.code = document.getElementById("ed-maj-code").value.trim();
+      major.title = document.getElementById("ed-maj-title").value.trim() || major.title;
+      saveSiteData(true);
+      closeAppModal();
+      openSemester(subId, semId);
+    }
+    function deleteMajor(subId, semId, majorId) {
+      if (!canEditContent()) return;
+      const { sem } = findSemester(subId, semId);
+      sem.majors = sem.majors.filter(m => m.id !== majorId);
+      saveSiteData(true);
+      openSemester(subId, semId);
+    }
+
+    function openAddUnitModal(subId, semId, majorId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      const nextNum = major.units.length + 1;
+      openModal("Add New Unit", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Unit Name</label>
+            <input id="ed-new-unit" type="text" value="Unit - ${nextNum}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveNewUnit('${subId}', '${semId}', '${majorId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Unit</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveNewUnit(subId, semId, majorId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      const name = document.getElementById("ed-new-unit").value.trim();
+      if (!name) return;
+      major.units.push({ id: "u_" + Date.now(), name, items: [] });
+      saveSiteData(true);
+      closeAppModal();
+      openMajor(subId, semId, majorId, appState.filterCategory);
+    }
+
+    function openRenameUnitModal(subId, semId, majorId, unitId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      const unit = major.units.find(u => u.id === unitId);
+      openModal("Rename Unit", `
+        <div class="space-y-3">
+          <input id="ed-ren-unit" type="text" value="${escapeHtml(unit.name)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveRenameUnit('${subId}', '${semId}', '${majorId}', '${unitId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveRenameUnit(subId, semId, majorId, unitId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      const unit = major.units.find(u => u.id === unitId);
+      const name = document.getElementById("ed-ren-unit").value.trim();
+      if (unit && name) {
+        unit.name = name;
+        saveSiteData(true);
+        closeAppModal();
+        openMajor(subId, semId, majorId, appState.filterCategory);
+      }
+    }
+    function deleteUnit(subId, semId, majorId, unitId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      major.units = major.units.filter(u => u.id !== unitId);
+      saveSiteData(true);
+      openMajor(subId, semId, majorId, "All");
+    }
+
+    function openAddBoxModal(subId, semId, majorId, unitId) {
+      if (!canEditContent()) return;
+      openModal("Add Box to Unit", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Box Title</label>
+            <input id="ed-box-title" type="text" placeholder="e.g., Unit 2 Syllabus / Question Bank / MCQs" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Category (Shows in Upper Filter Bar)</label>
+            <select id="ed-box-cat-sel" onchange="toggleCustomCatField()" class="theme-input w-full px-3 py-2 rounded-lg text-sm">
+              <option value="Syllabus">Syllabus</option>
+              <option value="Question Bank">Question Bank</option>
+              <option value="MCQ">MCQ</option>
+              <option value="__custom__">+ Other / New Category...</option>
+            </select>
+            <input id="ed-box-cat-custom" type="text" placeholder="Type new category name (e.g., Notes, Summary)" class="hidden theme-input w-full px-3 py-2 rounded-lg text-sm mt-2" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Box Type</label>
+            <select id="ed-box-mode" class="theme-input w-full px-3 py-2 rounded-lg text-sm">
+              <option value="drive_links">Google Drive PDF Link Boxes (Best for Syllabus / PDFs)</option>
+              <option value="text">Copy-Paste Ordered Text (Best for Questions / MCQs / Notes)</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveNewUnitBox('${subId}', '${semId}', '${majorId}', '${unitId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Add Box</button>
+          </div>
+        </div>
+      `);
+    }
+    function toggleCustomCatField() {
+      const sel = document.getElementById("ed-box-cat-sel").value;
+      const customInp = document.getElementById("ed-box-cat-custom");
+      const modeSel = document.getElementById("ed-box-mode");
+      customInp.classList.toggle("hidden", sel !== "__custom__");
+      if (sel === "Syllabus") modeSel.value = "drive_links";
+      else if (sel === "Question Bank" || sel === "MCQ") modeSel.value = "text";
+    }
+    function saveNewUnitBox(subId, semId, majorId, unitId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      const unit = major.units.find(u => u.id === unitId);
+      const title = document.getElementById("ed-box-title").value.trim();
+      let category = document.getElementById("ed-box-cat-sel").value;
+      if (category === "__custom__") {
+        category = document.getElementById("ed-box-cat-custom").value.trim() || "Notes";
+      }
+      const mode = document.getElementById("ed-box-mode").value;
+      if (!title || !unit) return;
+
+      unit.items.push({
+        id: "it_" + Date.now(),
+        category,
+        mode,
+        title,
+        topBanner: major.readingBanner || BANNERS.blueClouds,
+        unitBadge: unit.name,
+        majorBadge: major.code,
+        links: [],
+        rawText: ""
+      });
+      saveSiteData(true);
+      closeAppModal();
+      openMajor(subId, semId, majorId, "All");
+    }
+
+    function openEditBoxModal(subId, semId, majorId, unitId, itemId) {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(subId, semId, majorId, itemId);
+      openModal("Edit Unit Box", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Box Title</label>
+            <input id="ed-eb-title" type="text" value="${escapeHtml(item.title)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Category</label>
+            <input id="ed-eb-cat" type="text" value="${escapeHtml(item.category)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Box Mode</label>
+            <select id="ed-eb-mode" class="theme-input w-full px-3 py-2 rounded-lg text-sm">
+              <option value="drive_links" ${item.mode === "drive_links" ? "selected" : ""}>Google Drive PDF Links</option>
+              <option value="text" ${item.mode === "text" ? "selected" : ""}>Copy-Paste Ordered Text</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveEditUnitBox('${subId}', '${semId}', '${majorId}', '${unitId}', '${itemId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveEditUnitBox(subId, semId, majorId, unitId, itemId) {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(subId, semId, majorId, itemId);
+      item.title = document.getElementById("ed-eb-title").value.trim() || item.title;
+      item.category = document.getElementById("ed-eb-cat").value.trim() || item.category;
+      item.mode = document.getElementById("ed-eb-mode").value;
+      saveSiteData(true);
+      closeAppModal();
+      openMajor(subId, semId, majorId, "All");
+    }
+    function deleteUnitBox(subId, semId, majorId, unitId, itemId) {
+      if (!canEditContent()) return;
+      const { major } = findMajor(subId, semId, majorId);
+      const unit = major.units.find(u => u.id === unitId);
+      if (unit) unit.items = unit.items.filter(it => it.id !== itemId);
+      saveSiteData(true);
+      openMajor(subId, semId, majorId, appState.filterCategory);
+    }
+
+    function addDriveLink() {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      const name = document.getElementById("new-drive-name").value.trim();
+      const url = document.getElementById("new-drive-url").value.trim();
+      if (!name || !url) {
+        showToast("Please enter both a Name and Google Drive Link.");
+        return;
+      }
+      if (!item.links) item.links = [];
+      item.links.push({ id: "lnk_" + Date.now(), name, url });
+      saveSiteData(true);
+      openItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+    }
+
+    function openEditDriveLinkModal(linkId) {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      const lnk = (item.links || []).find(l => l.id === linkId);
+      if (!lnk) return;
+      openModal("Edit PDF Drive Link", `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Box Name</label>
+            <input id="ed-dl-name" type="text" value="${escapeHtml(lnk.name)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Google Drive Link</label>
+            <input id="ed-dl-url" type="url" value="${escapeHtml(lnk.url)}" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveEditDriveLink('${linkId}')" class="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-bold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+    function saveEditDriveLink(linkId) {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      const lnk = (item.links || []).find(l => l.id === linkId);
+      if (lnk) {
+        lnk.name = document.getElementById("ed-dl-name").value.trim() || lnk.name;
+        lnk.url = document.getElementById("ed-dl-url").value.trim() || lnk.url;
+        saveSiteData(true);
+        closeAppModal();
+        openItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      }
+    }
+    function deleteDriveLink(linkId) {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      item.links = (item.links || []).filter(l => l.id !== linkId);
+      saveSiteData(true);
+      openItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+    }
+
+    function saveItemRawText() {
+      if (!canEditContent()) return;
+      const { item } = findUnitItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      const ta = document.getElementById("item-raw-textarea");
+      if (ta) {
+        item.rawText = ta.value;
+        saveSiteData(true);
+        openItem(appState.subjectId, appState.semId, appState.majorId, appState.itemId);
+      }
+    }
+
+    function exportSiteJson() {
+      const blob = new Blob([JSON.stringify(SITE_DATA, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "site-data.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Exported site-data.json!");
+    }
+
+    function openGithubSyncModal() {
+      let cfg = { owner: "virat008-glitch", repo: "", token: "" };
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || "null");
+        if (saved) cfg = { ...cfg, ...saved };
+      } catch (e) {}
+
+      openModal("🚀 Publish Live to Your Website", `
+        <p class="text-xs theme-muted">Your edits are already saved locally on this device. To push your updates live for <strong>all students</strong> without opening GitHub, enter your GitHub repo &amp; Personal Access Token once and click Publish Live:</p>
+        <div class="space-y-2.5 pt-1">
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">GitHub Username</label>
+            <input id="gh-owner" type="text" value="${escapeHtml(cfg.owner)}" placeholder="virat008-glitch" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">Repository Name</label>
+            <input id="gh-repo" type="text" value="${escapeHtml(cfg.repo)}" placeholder="e.g., virat008-glitch.github.io" class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase theme-muted mb-1">GitHub Personal Access Token (Contents: Read &amp; Write)</label>
+            <input id="gh-token" type="password" value="${escapeHtml(cfg.token)}" placeholder="ghp_..." class="theme-input w-full px-3 py-2 rounded-lg text-sm" />
+          </div>
+          <p id="gh-sync-status" class="text-xs font-semibold"></p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg border text-xs font-bold">Close</button>
+            <button type="button" onclick="publishToGithubLive()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Publish Live Now</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function publishToGithubLive() {
+      const owner = document.getElementById("gh-owner").value.trim();
+      const repo = document.getElementById("gh-repo").value.trim();
+      const token = document.getElementById("gh-token").value.trim();
+      const statusEl = document.getElementById("gh-sync-status");
+
+      if (!owner || !repo || !token) {
+        statusEl.textContent = "Please fill in Username, Repository Name, and Token.";
+        statusEl.className = "text-xs font-semibold text-red-500";
+        return;
+      }
+
+      try {
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ owner, repo, token }));
+      } catch (e) {}
+
+      statusEl.textContent = "Publishing site-data.json live...";
+      statusEl.className = "text-xs font-semibold text-blue-500";
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/site-data.json`;
+      try {
+        let sha = undefined;
+        const getResp = await fetch(apiUrl, { headers: { Authorization: "Bearer " + token } });
+        if (getResp.ok) {
+          const existing = await getResp.json();
+          sha = existing.sha;
+        }
+        const jsonStr = JSON.stringify(SITE_DATA, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const putResp = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: "Bearer " + token,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Direct UNISTUDY site update",
+            content: contentB64,
+            ...(sha ? { sha } : {})
+          })
+        });
+
+        if (putResp.ok) {
+          statusEl.textContent = "✅ Published! Live site will update in ~30 seconds.";
+          statusEl.className = "text-xs font-semibold text-emerald-600";
+          showToast("Published live to GitHub Pages!");
+        } else {
+          const errData = await putResp.json();
+          statusEl.textContent = "Error: " + (errData.message || putResp.status);
+          statusEl.className = "text-xs font-semibold text-red-500";
+        }
+      } catch (err) {
+        statusEl.textContent = "Network error while publishing.";
+        statusEl.className = "text-xs font-semibold text-red-500";
+      }
+    }
+
+    function openInfoModal(kind) {
+      const titles = {
+        about: "About UNISTUDY",
+        contact: "Contact & Department Material Submission",
+        terms: "Terms of Use",
+        privacy: "Privacy Policy",
+        cite: "Cite This Study Guide"
+      };
+      const bodies = {
+        about: `<p><strong>UNISTUDY</strong> is a student-friendly college materials hub covering <strong>English, History, Sociology, and Gujarati</strong> across Semesters 1 to 6.</p>`,
+        contact: `<p>Connect with your subject faculty or department coordinator to share syllabus PDFs, question banks, and MCQs.</p>`,
+        terms: `<p>All study materials, syllabus links, question banks, and MCQs on UNISTUDY are shared for educational and university exam preparation purposes.</p>`,
+        privacy: `<p>UNISTUDY does not require student accounts or collect personal browsing information.</p>`,
+        cite: `<div class="p-3 rounded-lg theme-subtle text-xs font-mono">UNISTUDY College Materials Hub (B.A. English, History, Sociology &amp; Gujarati), 2026.</div>`
+      };
+      openModal(titles[kind] || "Information", `
+        ${bodies[kind] || ""}
+        <div class="flex justify-end pt-3">
+          <button type="button" onclick="closeAppModal()" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold">Close</button>
+        </div>
+      `);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedData();
+      try {
+        const savedTheme = JSON.parse(localStorage.getItem("unistudy_theme") || "null");
+        if (savedTheme) {
+          appState.darkMode = !!savedTheme.darkMode;
+          appState.akatsukiMode = !!savedTheme.akatsukiMode;
+        }
+      } catch (e) {}
+
+      applyThemeClasses();
+      syncHeaderAndNav();
+      renderHome();
+      tryFetchLiveJson();
+
+      const eyeEl = document.getElementById("header-eye-logo");
+      bindDoubleTap(
+        eyeEl,
+        () => toggleAkatsukiDarkMode(),
+        () => goHome()
+      );
+    });
+  </script>
+</body>
+</html>
